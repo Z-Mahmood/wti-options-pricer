@@ -28,7 +28,7 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/zmahmood98/wti-options-pricer"
+Repository = "https://github.com/Z-Mahmood/wti-options-pricer"
 
 [project.scripts]
 pricer = "pricer.cli:main"

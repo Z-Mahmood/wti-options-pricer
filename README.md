@@ -18,7 +18,7 @@ Simulates price paths using Geometric Brownian Motion, prices European and Asian
 
 ```bash
 # Clone and install
-git clone https://github.com/zmahmood98/wti-options-pricer.git
+git clone https://github.com/Z-Mahmood/wti-options-pricer.git
 cd wti-options-pricer
 pip install -e ".[dev]"
 
