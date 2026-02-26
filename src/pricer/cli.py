@@ -110,7 +110,7 @@ def greeks(
     contract = OptionContract(strike=strike, expiry=expiry, option_type=option_type)
     greeks = compute_greeks(EuropeanEngine, market, contract)
 
-    click.echo(f"Delta:  {greeks['delta']:.4f}")
-    click.echo(f"Gamma:  {greeks['gamma']:.4f}")
-    click.echo(f"Vega:  {greeks['vega']:.4f}")
-    click.echo(f"Theta:  {greeks['theta']:.4f}")
+    click.echo(f"Delta:        {greeks['delta']:.4f}")
+    click.echo(f"Gamma:        {greeks['gamma']:.6f}")
+    click.echo(f"Vega:         {greeks['vega']:.4f}")
+    click.echo(f"Theta:        {greeks['theta']:.4f}")

@@ -120,5 +120,9 @@ def plot_convergence(
         template="plotly_dark",
     )
 
-    fig.show()
+    if save_path is not None:
+        fig.write_html(save_path)
+    else:
+        fig.show()
+
     return fig

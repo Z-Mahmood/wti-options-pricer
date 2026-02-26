@@ -37,7 +37,7 @@ class EuropeanEngine(GBMEngine):
         strike = self.contract.strike
         if self.contract.option_type == "call":
             return max(final_price - strike, 0)
-        elif self.contract.option_type == "put":
+        else:
             return max(strike - final_price, 0)
 
 
@@ -60,9 +60,9 @@ class AsianEngine(GBMEngine):
 
     def payoff(self, path: np.ndarray) -> float:
         """Compute Asian option payoff."""
-        avg_price = path.mean()
+        avg_price = path[1:].mean()  # average over simulated future prices only (exclude F_0)
         strike = self.contract.strike
         if self.contract.option_type == "call":
             return max(avg_price - strike, 0)
-        elif self.contract.option_type == "put":
+        else:
             return max(strike - avg_price, 0)

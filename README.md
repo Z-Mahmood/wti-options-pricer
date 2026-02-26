@@ -102,13 +102,24 @@ Black-Scholes drift: (r - 0.5 * sigma^2) * dt    # includes risk-free rate
 Black-76 drift:      -0.5 * sigma^2 * dt          # NO risk-free rate
 ```
 
+## Limitations
+
+This pricer uses a **flat volatility** assumption — a single implied vol applied uniformly across all strikes and expiries. This is accurate for **at-the-money (ATM) options** where OVX implied vol is a good proxy, but will misprice deep in-the-money (ITM) or out-of-the-money (OTM) options where the **volatility smile/skew** is significant.
+
+In production commodity desks, this is handled by:
+- **SABR** (Stochastic Alpha Beta Rho) — models the vol smile as a function of strike, giving accurate prices across the full strike range
+- **Local volatility** — calibrates a vol surface from market option prices
+- **Stochastic volatility** (Heston, etc.) — models vol itself as a random process
+
+This pricer is best suited for ATM/near-ATM pricing, convergence studies, and understanding Monte Carlo fundamentals. For a full vol-surface-aware pricer, SABR calibration would be the natural next step.
+
 ## Running Tests
 
 ```bash
 pytest tests/ -v
 ```
 
-All 29 tests validate Monte Carlo prices against Black-76 analytical solutions within 1-2% tolerance.
+29 tests validate Monte Carlo prices against Black-76 analytical solutions, including put-call parity and mean drift checks.
 
 ## Author
 

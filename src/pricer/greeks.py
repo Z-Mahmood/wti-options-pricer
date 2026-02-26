@@ -49,35 +49,40 @@ def compute_greeks(
     Returns:
         Dict with keys: "delta", "gamma", "vega", "theta", "base_price"
     """
+    # Common Random Numbers (CRN) variance reduction: resetting the seed before
+    # each pricing run ensures identical random draws across scenarios, so the
+    # finite-difference quotient reflects only the parameter bump — not MC noise.
     h = bump_pct * market.futures_price
     np.random.seed(42)
     base_price = engine_class(market, contract).price(n_paths=n_paths)["price"]
-    market_up = replace(market,futures_price=market.futures_price + h)
+
+    market_up = replace(market, futures_price=market.futures_price + h)
     np.random.seed(42)
     price_up = engine_class(market_up, contract).price(n_paths=n_paths)["price"]
+
     market_down = replace(market, futures_price=market.futures_price - h)
     np.random.seed(42)
     price_down = engine_class(market_down, contract).price(n_paths=n_paths)["price"]
 
-    delta = (price_up-price_down)/ (2*h)
-
+    delta = (price_up - price_down) / (2 * h)
     gamma = (price_up - 2 * base_price + price_down) / (h ** 2)
 
     h_vol = bump_pct * market.volatility
-    vol_up = replace(market,volatility=market.volatility + h_vol)
+    vol_up = replace(market, volatility=market.volatility + h_vol)
     np.random.seed(42)
     price_vol_up = engine_class(vol_up, contract).price(n_paths=n_paths)["price"]
+
     vol_down = replace(market, volatility=market.volatility - h_vol)
     np.random.seed(42)
     price_vol_down = engine_class(vol_down, contract).price(n_paths=n_paths)["price"]
 
     vega = (price_vol_up - price_vol_down) / (2 * h_vol)
 
-    dt = 1/252
-    time_up = replace(contract, expiry=contract.expiry - dt)
+    dt = 1 / 252
+    time_bumped = replace(contract, expiry=contract.expiry - dt)
     np.random.seed(42)
-    price_time_up = engine_class(market, time_up).price(n_paths=n_paths)["price"]
-    theta = price_time_up - base_price
+    price_time_bumped = engine_class(market, time_bumped).price(n_paths=n_paths)["price"]
+    theta = price_time_bumped - base_price
 
     return {
         "delta": delta,

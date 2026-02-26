@@ -12,7 +12,7 @@ The key difference from Black-Scholes:
 Your Monte Carlo prices should converge to these values. If they don't,
 you have a bug in your simulation.
 
-This file is COMPLETE — no TODOs. Use it to validate your Monte Carlo results.
+This file is COMPLETE. Use it to validate your Monte Carlo results.
 """
 
 import numpy as np
@@ -98,5 +98,5 @@ def black76_greeks(market: MarketData, contract: OptionContract) -> dict[str, fl
         "delta": float(delta),
         "gamma": float(gamma),
         "vega": float(vega),
-        "theta": float(theta / 252),  # per trading day
+        "theta": float(theta / 252),
     }
